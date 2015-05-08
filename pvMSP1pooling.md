@@ -15,5 +15,6 @@ So we're missing 2 indices that were supposed to be in there, but there's one ex
 
 Deen's hypothesis for what happened is this: There was an issue with barcodes running out as he was doing the prep, so he thinks that Index 3 ended up as Index 8, and Index 4 + Index 7 got pooled into Index 11.
 
-We're going to extract and look at the extraction stats to see if we can glean any insight from there.
+We're going to extract and look at the extraction stats to see if we can glean any insight from there:
 
+    sequenceTools extractor -fastq /data/bailey/juliano_lab/sequence_reads/microbiome_seq_backups/2015_05_01_PvMSP1_and_OPWs/IonXpress_0 -id ../pvmsp1_multiplex_for22.id -multiplex -checkComplement -minLen 100 -maxLen 400 -qualWindow 50,5,20
