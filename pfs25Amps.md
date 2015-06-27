@@ -10,5 +10,15 @@ Next, extract into the `2015_06_24_Pfs25` directory using:
 
 When I added `-noReverse`, we went from 12% good reads extracted to 75% good reads extracted. Most reads were failing the reverse primer filter. Removing the `-minLen`, `-maxLen`, and `-noReverse` gave the worst results.
 
+Next, make folder names for the `processClusters` step:
 
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+
+Next, do the individual sample clustering:
+
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ../clustering/locationByIndex/1.tab.txt
+
+Next, move into the clustering output folder and do the multiple sample clustering:
+
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -markChimeras -condensedCollapse
 
