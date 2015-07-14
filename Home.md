@@ -4,4 +4,4 @@ This is where I'll keep a record of all clustering projects I do using Nick H's 
 * [Pf MOI](https://github.com/christianparobek/qluster/wiki/pfMOI) - **Jess and Sujata** have amp'd _pfmsp1_ to see how MOI changes by mosquito stage.
 * [PvMSP1 Pooling](https://github.com/christianparobek/qluster/wiki/pvMSP1pooling) - **Deen** has amp'd _pvmsp1_ from Cambodian individuals and pools to study how pooling really works.
 * [Pfs25 Amplicons](https://github.com/christianparobek/qluster/wiki/pfs25Amps) - **Jon's** project to look at diversity. Circa June 2015.
-* [PvMSP1 Relapses](https://github.com/christianparobek/qluster/wiki/pvMSP1relapses) - **Rintis and Jess's** project to deep sequence initial infections and relapses from soldiers.
+* [PvMSP1 Relapses](https://github.com/christianparobek/qluster/wiki/pvMSP1relapses) - **Rintis and Jess's** project to deep sequence initial infections and relapses from soldiers. Circa July 2015.
