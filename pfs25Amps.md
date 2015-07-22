@@ -1,3 +1,4 @@
+####June 2015
 Clustering begun June 2015 and done on BIB6. All samples run in duplicate, I think.
 
 First, download the files onto the UMass server:
@@ -22,3 +23,9 @@ Next, move into the clustering output folder and do the multiple sample clusteri
 
     sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -markChimeras -condensedCollapse
 
+This gave the result such that each deep-seq'd pool had only one haplotype, and it was the same across all the pools. But when I was looking at it closer, I realized that this haplotype was only ~220 base pairs long, when the amplicon length was supposed to be 366. So I did a `fastqc` on the original FASTQ file from Natasha (which I had neglected to do the first time), and looked at the histogram of read lengths. Turns out there's a broadish peak at ~220, and a tall spike at ~360. So, I think I need to re-extract using a min-length of 325 and a max length of 375 or so.
+
+####July 2015
+Re-extract with tighter length restrictions ... want a range of 325 - 375 bases long:
+
+    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
