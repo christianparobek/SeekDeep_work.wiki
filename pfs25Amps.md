@@ -29,3 +29,5 @@ This gave the result such that each deep-seq'd pool had only one haplotype, and 
 Re-extract with tighter length restrictions ... want a range of 325 - 375 bases long:
 
     sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
+
+Interestingly, extracting at 325-375 and 300-400 gave nearly identical results in the case of most MIDs, but for some MIDs, it bumped the % good reads up a few points. I'm going to stick with 325-375 although it severely limits the range of reads per MID (range 140-5800, with most >1000).
