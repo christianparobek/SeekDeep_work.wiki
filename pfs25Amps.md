@@ -48,4 +48,9 @@ So we're seeing a couple of interesting things here. First, the 3D7 control has 
 
 Also, we're seeing a couple problems with frame shifts: A frame shift is causing Congo (which has the lowest number of reads) to not have any agreeing haplotypes between the replicates. MID1, which has 300 something reads is in frame, while MID2, which has 140 reads has two additional bases added. Also, a frameshift is leading to a false minority variant in one of the other pools.
 
+So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and he recommended trying different clustering parameters in the `processClusters` step.
+
+*The `strict_noErrors_onlyHruns` parameter set, which I normally use and have been using up until now, only allows for a few indels in homopolymers.
+*The `strict_300` parameter set allows for 2 one base indels, 1 two base indel, and 1 low-qual mismatch.
+
 Redo Congo PCR if needed... "Congo Pure" gDNA in the orange box.
