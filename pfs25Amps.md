@@ -28,7 +28,18 @@ This gave the result such that each deep-seq'd pool had only one haplotype, and 
 ####July 2015
 Re-extract with tighter length restrictions ... want a range of 325-375 bases long:
 
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
+    SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
 
 Cutting off the broad peak around ~220 severely limited number of reads per MID. Interestingly, extracting at 325-375 and 300-400 gave nearly identical results in the case of most MIDs, but for some MIDs, it bumped the % good reads up a few points. I'm going to stick with 325-375, which gives a range of 140-5800 reads per MID, with most MIDs >1000.
 
+Next, repeat the clustering steps as above. Make folder names for the `processClusters` step:
+
+    SeekDeep makesampledirectories -file names.tab.txt -dout clustering
+
+Next, move into the extracted directory and do the individual sample clustering:
+
+    SeekDeep batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ../clustering/locationByIndex/1.tab.txt
+
+Next, move into the clustering output folder and do the multiple sample clustering:
+
+    SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -markChimeras -condensedCollapse
