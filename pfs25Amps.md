@@ -53,6 +53,6 @@ So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and 
 * The `strict_noErrors_onlyHruns` parameter set, which I normally use and have been using up until now, only allows for a few indels in homopolymers.
 * The `strict_300` parameter set allows for 2 one base indels, 1 two base indel, and 1 low-qual mismatch.
 
-By switching from `strict_noErrors_onlyHruns` to `strict_300` we rescued the clustering mismatch in the Congo sample, but introduced a new variant in the 3D7 control that is garbage - first half of the haplotype is _pfs25_ but the second half is totally off. So, I need to come up with a new parameter set that allows for two one-base indels but no two-bse indels and no low-quality mismatches.
+By switching from `strict_noErrors_onlyHruns` to `strict_300` we rescued the clustering mismatch in the Congo sample, but introduced a new variant in the 3D7 control that is garbage - first half of the haplotype is _pfs25_ but the second half is totally off. So, I need to come up with a new parameter set that allows for two one-base indels but no two-bse indels and no low-quality mismatches. Or I could supply a reference sequence using the `-ref file.fasta` flag.
 
 Redo Congo PCR if needed... "Congo Pure" gDNA in the orange box.
