@@ -26,8 +26,9 @@ Next, move into the clustering output folder and do the multiple sample clusteri
 This gave the result such that each deep-seq'd pool had only one haplotype, and it was the same across all the pools. But when I was looking at it closer, I realized that this haplotype was only ~220 base pairs long, when the amplicon length was supposed to be 366. So I did a `fastqc` on the original FASTQ file from Natasha (which I had neglected to do the first time), and looked at the histogram of read lengths. Turns out there's a broadish peak at ~220, and a tall spike at ~360. So, I think I need to re-extract using a min-length of 325 and a max length of 375 or so.
 
 ####July 2015
-Re-extract with tighter length restrictions ... want a range of 325 - 375 bases long:
+Re-extract with tighter length restrictions ... want a range of 325-375 bases long:
 
     sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
 
-Interestingly, extracting at 325-375 and 300-400 gave nearly identical results in the case of most MIDs, but for some MIDs, it bumped the % good reads up a few points. I'm going to stick with 325-375 although it severely limits the range of reads per MID (range 140-5800, with most >1000).
+Cutting off the broad peak around ~220 severely limited number of reads per MID. Interestingly, extracting at 325-375 and 300-400 gave nearly identical results in the case of most MIDs, but for some MIDs, it bumped the % good reads up a few points. I'm going to stick with 325-375, which gives a range of 140-5800 reads per MID, with most MIDs >1000.
+
