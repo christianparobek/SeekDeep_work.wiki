@@ -43,3 +43,9 @@ Next, move into the extracted directory and do the individual sample clustering:
 Next, move into the clustering output folder and do the multiple sample clustering:
 
     SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -markChimeras -condensedCollapse
+
+So we're seeing a couple of interesting things here. First, the 3D7 control has four replicates. All four reps have both `popUID.0` and `popUID.1` (a problem), but two reps have `popUID.1` at 1-2%, and two reps have `popUID.1` at 25-30%. Asked Jon and he said that two of these are actually supposed to be a sequencing control (the mixture of five strains), so that makes more sense now.
+
+Also, we're seeing a couple problems with frame shifts: A frame shift is causing Congo (which has the lowest number of reads) to not have any agreeing haplotypes between the replicates. MID1, which has 300 something reads is in frame, while MID2, which has 140 reads has two additional bases added. Also, a frameshift is leading to a false minority variant in one of the other pools.
+
+Redo Congo PCR if needed... "Congo Pure" gDNA in the orange box.
