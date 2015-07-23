@@ -55,6 +55,6 @@ So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and 
 
 By switching from `strict_noErrors_onlyHruns` to `strict_300` we rescued the clustering mismatch in the Congo sample, but introduced a new variant in the 3D7 control that is garbage - first half of the haplotype is _pfs25_ but the second half is totally off. So, I need to come up with a new parameter set that allows for two one-base indels but no two-bse indels and no low-quality mismatches. Or I could supply a reference sequence using the `-ref file.fasta` flag:
 
-    SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -markChimeras -condensedCollapse -ref GTAAATGTGAAAATGATTTGGTGTTAGTAAATGAAGAAACATGTGAAGAAAAAGTTCTGAAATGTGACGAAAAGACTGTAAATAAACCATGTGGAGATTTTTCCAAATGTATTAAAATAGATGGAAATCCCGTTTCATACGCTTGTAAATGTAATCTTGGATATGATATGGTAAATAATGTTTGTATACCAAATGAATGTAAGAATGTAACTTGTGGTAACGGTAAATGTATATTAGATACAAGCAATCCTGTTAAAACTGGAGTTTGCTCATGTAATATAGGCAAAGTTCCCAATGTACAAGATCAAAATAAATGTTCAAAAGATGGAGAAACCAAATGCTCA
+    SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_300 -population -markChimeras -condensedCollapse -ref ../3D7.fasta 
 
 Redo Congo PCR if needed... "Congo Pure" gDNA in the orange box.
