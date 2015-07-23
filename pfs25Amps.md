@@ -48,16 +48,14 @@ So we're seeing a couple of interesting things here. First, the 3D7 control has 
 
 Also, we're seeing a couple problems with frame shifts: A frame shift is causing Congo (which has the lowest number of reads) to not have any agreeing haplotypes between the replicates. MID1, which has 300 something reads is in frame, while MID2, which has 140 reads has two additional bases added. Also, a frameshift is leading to a false minority variant in one of the other pools.
 
-So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and he recommended trying different clustering parameters in the `processClusters` step.
-
-* The `strict_noErrors_onlyHruns` parameter set, which I normally use and have been using up until now, only allows for a few indels in homopolymers.
-* The `strict_300` parameter set allows for 2 one base indels, 1 two base indel, and 1 low-qual mismatch.
-
-By switching from `strict_noErrors_onlyHruns` to `strict_300` we rescued the clustering mismatch in the Congo sample, but introduced a new variant in the 3D7 control that is garbage - first half of the haplotype is _pfs25_ but the second half is totally off. So, I need to come up with a new parameter set that allows for two one-base indels but no two-bse indels and no low-quality mismatches. Or I could supply a reference sequence using the `-ref file.fasta` flag:
+So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and he recommended trying different clustering parameters in the `processClusters` step - I have been using `strict_noErrors_onlyHruns` parameters, which only allows for a few indels in homopolymers; but Nick recommended using `strict_300`, which allows for 2 one-base indels, 1 two-base indel, and 1 low-qual mismatch. So I used `strict_300` but modified it so that it allows for 2 one-base indels and no two-base indels or low-qual mismatches:
 
     SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 100 -maxLen 400 -qualWindow 50,5,20 -noReverse
     SeekDeep makesampledirectories -file names.tab.txt -dout clustering
     SeekDeep batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ../clustering/locationByIndex/1.tab.txt
-    SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_300 -population -markChimeras -condensedCollapse -ref ../3D7.fasta 
+    SeekDeep processClusters -fastq output.fastq -par ../params_for_qluster -population -markChimeras -condensedCollapse
+
+By switching the `qluster`ing parameters, we rescued the clustering mismatch in the Congo sample, but there are now some problems at the very 3' end of the amplicon, where the bases become much lower quality. To fix this, trim 20 bases off the end of the amplicons after extraction, then recluster:
+
 
 Redo Congo PCR if needed... "Congo Pure" gDNA in the orange box.
