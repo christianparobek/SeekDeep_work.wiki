@@ -1,6 +1,6 @@
 ####June 2015
 Clustering begun June 2015 and done on BIB6. All samples run in duplicate, I think.
-
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
 First, download the files onto the UMass server:
 
     wget -r --no-parent --ftp-user=<username> --ftp-password=<password> </path/to/files/from/Natasha>
@@ -55,8 +55,8 @@ So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and 
 
 By switching from `strict_noErrors_onlyHruns` to `strict_300` we rescued the clustering mismatch in the Congo sample, but introduced a new variant in the 3D7 control that is garbage - first half of the haplotype is _pfs25_ but the second half is totally off. So, I need to come up with a new parameter set that allows for two one-base indels but no two-bse indels and no low-quality mismatches. Or I could supply a reference sequence using the `-ref file.fasta` flag:
 
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 100 -maxLen 400 -qualWindow 50,5,20 -noReverse
-    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+    SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 100 -maxLen 400 -qualWindow 50,5,20 -noReverse
+    SeekDeep makesampledirectories -file names.tab.txt -dout clustering
     SeekDeep batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ../clustering/locationByIndex/1.tab.txt
     SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_300 -population -markChimeras -condensedCollapse -ref ../3D7.fasta 
 
