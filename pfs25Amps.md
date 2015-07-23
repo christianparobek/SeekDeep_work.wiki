@@ -55,7 +55,7 @@ So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and 
     SeekDeep batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ../clustering/locationByIndex/1.tab.txt
     SeekDeep processClusters -fastq output.fastq -par ../params_for_processClusters -population -markChimeras -condensedCollapse
 
-By switching the `qluster`ing parameters, we rescued the clustering mismatch in the Congo sample, but there are now some problems at the very 3' end of the amplicon, where the bases become much lower quality. There are also a low-freqency variant (<1.7%) in 3D7, which means we'll have to throw out all other low frequency variants in these samples (<2%). To fix the problems at the end, I tried trimming 20 bases off the end of the amplicons after extraction, then reclustering, but this led to other problems. So, here's the final workflow:
+By switching the `qluster`ing parameters, we rescued the clustering mismatch in the Congo sample, but there are now some problems at the very 3' end of the amplicon, where the bases become much lower quality. There are also a low-freqency variant (<1.7%) in 3D7, which means we'll have to throw out all other low frequency variants in these samples (<2%). To fix the problems at the end, I tried trimming 20 bases off the end of the amplicons after extraction, then reclustering, but this led to other problems. In the end, visual examination of haplotypes revealed that popUID.2 ought to be identical to popUID.0. So, here's the final workflow:
 
     SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
     SeekDeep makesampledirectories -file names.tab.txt -dout clustering
@@ -63,5 +63,3 @@ By switching the `qluster`ing parameters, we rescued the clustering mismatch in 
     SeekDeep batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ~/SeekDeep/2015_06_24_Pfs25/clustering/locationByIndex/1.tab.txt
     ## Then move into the "clustering" directory
     SeekDeep processClusters -fastq output.fastq -par ../params_for_processClusters -population -markChimeras -condensedCollapse -setFracCutoff 0.02
-
-Redo Congo PCR if needed... "Congo Pure" gDNA in the orange box.
