@@ -60,7 +60,7 @@ By switching the `qluster`ing parameters, we rescued the clustering mismatch in 
     SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
     SeekDeep makesampledirectories -file names.tab.txt -dout clustering
     ## Then move into the directory that just created
-    SeekDeep batch -run trimReads -ending fastq -fastq THIS -endBases 20
+    sequenceTools batch -run trimReads -ending fastq -fastq THIS -endBases 38
     mkdir trimmed 
     mv trimmed_* trimmed
     cd trimmed 
