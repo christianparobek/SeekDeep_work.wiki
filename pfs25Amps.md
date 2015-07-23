@@ -50,12 +50,22 @@ Also, we're seeing a couple problems with frame shifts: A frame shift is causing
 
 So, fix the Sequence_Control / 3D7_Control conflation. Also, talked to Nick and he recommended trying different clustering parameters in the `processClusters` step - I have been using `strict_noErrors_onlyHruns` parameters, which only allows for a few indels in homopolymers; but Nick recommended using `strict_300`, which allows for 2 one-base indels, 1 two-base indel, and 1 low-qual mismatch. So I used `strict_300` but modified it so that it allows for 2 one-base indels and no two-base indels or low-qual mismatches:
 
-    SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 100 -maxLen 400 -qualWindow 50,5,20 -noReverse
+    SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
     SeekDeep makesampledirectories -file names.tab.txt -dout clustering
     SeekDeep batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ../clustering/locationByIndex/1.tab.txt
-    SeekDeep processClusters -fastq output.fastq -par ../params_for_qluster -population -markChimeras -condensedCollapse
+    SeekDeep processClusters -fastq output.fastq -par ../params_for_processClusters -population -markChimeras -condensedCollapse
 
 By switching the `qluster`ing parameters, we rescued the clustering mismatch in the Congo sample, but there are now some problems at the very 3' end of the amplicon, where the bases become much lower quality. To fix this, trim 20 bases off the end of the amplicons after extraction, then recluster:
 
+    SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_06_24_Pfs25/nomatch.R_2014_11_02_16_54_59_user_Pfs25.fastq -id pfs25_multiplex.id -multiplex -checkComplement -minLen 325 -maxLen 375 -qualWindow 50,5,20 -noReverse
+    SeekDeep makesampledirectories -file names.tab.txt -dout clustering
+    ## Then move into the directory that just created
+    SeekDeep batch -run trimReads -ending fastq -fastq THIS -endBases 20
+    mkdir trimmed 
+    mv trimmed_* trimmed
+    cd trimmed 
+    SeekDeep batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -klength 9 -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -parfreqs 5 -qualthreswindow 2 -runcutoff 0.2% -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ~/SeekDeep/2015_06_24_Pfs25/clustering/locationByIndex/1.tab.txt
+    ## Then move into the "clustering" directory
+    SeekDeep processClusters -fastq output.fastq -par ../params_for_processClusters -population -markChimeras -condensedCollapse
 
 Redo Congo PCR if needed... "Congo Pure" gDNA in the orange box.
