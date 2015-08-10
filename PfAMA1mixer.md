@@ -7,10 +7,10 @@ The reads provided take the form:
     N[ION TORRENT ADAPTERS SEQUENCE][IT BARCODE][AMA1 SEQUENCES]
     N[CATCTCATCCCTGCGTGTCTCCGACTCAG][NNNNNNNNNN][AMA1 SEQUENCES]
 
-I got the IT barcodes/indices from the company. So, need to trim the first 31 bases (N + adapter) and put this in `~/SeekDeep/Jess/2015_08_05_PfAMA1data/`:
+I got the IT barcodes/indices from the company. So, need to trim the first 31 bases (N + adapter) and put this in `~/SeekDeep/Jess/2015_08_05_PfAMA1/data/`:
 
     sequenceTools trimReads -forwardBases 30 -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_07_AGTCAA_L001_R1_001.fastq
 
+Next, split the output file on barcodes + primers:
 
-
- then split on barcodes + primers.
+    SeekDeep extractor -fastq ~/SeekDeep/Jess/2015_08_05_PfAMA1/data/trimmed_MSAMA_07_AGTCAA_L001_R1_001.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -minLen 100 -maxLen 400 -qualWindow 50,5,20
