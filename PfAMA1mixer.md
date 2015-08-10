@@ -11,8 +11,6 @@ I got the IT barcodes/indices from the company. So, need to trim the first 31 ba
 
     sequenceTools trimReads -forwardBases 30 -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_07_AGTCAA_L001_R1_001.fastq
 
-Next, split the output file on barcodes + primers:
+Next, split the output file on barcodes + primers. Because of rando sequencing tags and such things external to the MIDs (all part of the IT adapter setup), we need to use the `-variableStart` flag.
 
-    SeekDeep extractor -fastq ~/SeekDeep/Jess/2015_08_05_PfAMA1/data/trimmed_MSAMA_07_AGTCAA_L001_R1_001.fastq -id ~/SeekDeep/extractor_ids/IT_indices.id -multiplex -checkComplement -noForwardPrimer -noReverse
-
-This extracted reads in all expected IT indices, but because of sequencing errors it also threw out a few reads of other indices - deleted those by hand. Now, extract each of these files into the MIDs. However, there are rando sequencing tags and such external to the MIDs, so I need to have `extractor` skip those sequences and extract straight at the barcode.
+    SeekDeep extractor -fastq NAIonXpress_1.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30
