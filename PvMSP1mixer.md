@@ -9,5 +9,8 @@ This experiment uses the standard setup: MID'ded amplicons are pooled and preppe
 
 The `-qualCheck 25 -qualCheckCutOff 0.75` is what Nick recommends for Illumina.
 
-    
+Next, need to make the additional output directories for the `qluster` step:
+
+    sequenceTools makesampledirectories -file names.tab.txt -dout R1/clustering
+
 
