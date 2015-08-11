@@ -2,12 +2,12 @@ These samples were initially PCR'ed with MIDs, then pooled and prepped using sev
 
 Also, these samples were sequenced 2x300. We could merge these the R1 and R2 reads using PEAR, but we'll initially try it just using R1, and then using R2. It's like we have a sequencing control. We can do this because the PCR products are <300 bps.
 
-The reads provided take the form:
+The reads provided roughly take the form:
 
-    N[ION TORRENT ADAPTERS SEQUENCE][IT BARCODE][AMA1 SEQUENCES]
-    N[CATCTCATCCCTGCGTGTCTCCGACTCAG][NNNNNNNNNN][AMA1 SEQUENCES]
+    N[ION TORRENT ADAPTERS SEQUENCE][IT BARCODE][SEQ TAG][MID][FORWARD PRIMER][AMA1 SEQUENCES]...
+    N[CATCTCATCCCTGCGTGTCTCCGACTCAG][NNNNNNNNNN][SEQ TAG][MID][FORWARD PRIMER][AMA1 SEQUENCES]...
 
-I got the IT barcodes/indices from the company. So, need to trim the first 31 bases (N + adapter) and put this in `~/SeekDeep/Jess/2015_08_05_PfAMA1/data/`:
+And that's just for the forward readsI got the IT barcodes/indices from the company. So, need to trim the first 31 bases (N + adapter) and put this in `~/SeekDeep/Jess/2015_08_05_PfAMA1/data/`:
 
     sequenceTools trimReads -forwardBases 30 -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_07_AGTCAA_L001_R1_001.fastq
 
