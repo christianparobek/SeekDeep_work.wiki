@@ -1,0 +1,8 @@
+This experiment uses the standard setup: MID'ded amplicons are pooled and prepped (using Illumina this time). Upload the data onto BIB6, then extract reads from the 6 Illumina index fastqs (#8-13) into `2015-08-05_PvMSP1`. This was sequenced on 2x300 chemistry, and we could either merge the reads or analyze R1, and then R2 separately. We will take the latter approach since the reads are individually long enough to span the amplicon and since merging may introduce unknown problems. 
+
+    SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_07_AGTCAA_L001_R1_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -multiplex -checkComplement -minLen 100 -maxLen 400 -qualCheck 25 -qualCheckCutOff 0.75 -variableStart 150
+
+The `-qualCheck 25 -qualCheckCutOff 0.75` is what Nick recommends for Illumina.
+
+    
+
