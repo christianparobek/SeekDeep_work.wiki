@@ -14,3 +14,4 @@ And that's just for the forward readsI got the IT barcodes/indices from the comp
 Next, split the output file on barcodes + primers. Because of rando sequencing tags and such things external to the MIDs (all part of the IT adapter setup), we need to use the `-variableStart` flag.
 
     SeekDeep extractor -fastq NAIonXpress_1.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30
+
