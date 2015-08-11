@@ -11,7 +11,7 @@ And that's just for the forward readsI got the IT barcodes/indices from the comp
 
     sequenceTools trimReads -forwardBases 30 -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_07_AGTCAA_L001_R1_001.fastq
 
-Next, split the output file on barcodes + primers. Because of rando sequencing tags and such things external to the MIDs (all part of the IT adapter setup), we need to use the `-variableStart` flag.
+Next, split the output file on barcodes + primers. Because of rando sequencing tags and such things external to the MIDs (all part of the IT adapter setup), we need to use the `-variableStart` flag. Based on when we did this back in April 2015, we had some contamination in some of the MIDs, so use `-compareSeq` to identify those events.
 
-    SeekDeep extractor -fastq NAIonXpress_1.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30
+    SeekDeep extractor -fastq NAIonXpress_1.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30 -contamination -compareSeq TTTGGTAAAGGTATAATTATTGAGAATTCAAATACTACTTTTTTAACACCGGTAGCTACGGGAAATCAAGATTTAAAAGATGGAGGTTTTGCTTTTCCTCCAACAGAACCTCTTATGTCACCAATGACATTAAATGTTATGAGAGATTTTTATAAAAATAATGAATATGTAAAAAATTTAGATGAATTGACTTTA
 
