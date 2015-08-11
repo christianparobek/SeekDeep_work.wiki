@@ -13,4 +13,7 @@ Next, need to make the additional output directories for the `qluster` step:
 
     sequenceTools makesampledirectories -file names.tab.txt -dout R1/clustering
 
+Next, `qluster` the reads
 
+    cd ~/SeekDeep/Jess/
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/8.tab.txt
