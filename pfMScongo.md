@@ -6,8 +6,12 @@ Want to try clustering using:
 * R2.fastq
 * `pear` assemblies. This should be the highest quality data, but merging through a microsatellite repeat region might cause some problems with the repeats. And from looking at the data, there are a few merged consensus reads that are a repeat longer or shorter than most reads. 
 
-
 Merged using `pear`:
 
-
     pear -f R1.fastq -r R2.fastq -o PearOutputs/name
+
+But now we're not going to use this anymore because it introduces a potential for slippage during the merging. So, extract just the R1 reads (using `sequenceTools` rather than `SeekDeep` because we found some ):
+
+    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_01_ATCACG_L001_R1_001.fastq -id sixMS.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75
+
+But now it's giving us a segmentation fault when we move on to the #2 or #3 fastqs...
