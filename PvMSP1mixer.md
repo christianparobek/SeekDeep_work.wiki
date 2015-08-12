@@ -28,3 +28,6 @@ Next, `qluster` the reads
     cd ../MSAMA_13*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/13.tab.txt
 
+Next, process the clusters:
+
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_nothingAtAll -population -markChimeras -condensedCollapse
