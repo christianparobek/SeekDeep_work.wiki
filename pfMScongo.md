@@ -19,6 +19,24 @@ But now we're not going to use this anymore because it introduces a potential fo
     sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_05* -id sixMS.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75
     sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_06* -id sixMS.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75
 
+OK, this is where we depart from standard practice. Since we're clustering multiple amplicons from each sample. Nick [recommends](http://baileylab.umassmed.edu/SeekDeep/multipleAmpliconsTutorial_cmds.html#setting-up-different-target-folders) that we analyse all like targets together. So, at the level of the extracted files (`just inside 2015_08_05_CongoMS/`), make the following directories:
+
+    mkdir 2_319 3_335 3_429 TAA81 TAA87 PfPK2
+
+Then, move the amplicon taget files so they are all in their respective directory:
+
+    mv *_extraction/2_319.fastq 2_319
+    mv *_extraction/3_335.fastq 3_335
+    mv *_extraction/3_429.fastq 3_429
+    mv *_extraction/TAA81.fastq TAA81
+    mv *_extraction/TAA87.fastq TAA87
+    mv *_extraction/PfPK2.fastq PfPK2
+
+
+
+
+
+
 Next, `makesampledirectories`:
 
     sequenceTools makesampledirectories -file names.tab.txt -dout clustering
