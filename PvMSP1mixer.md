@@ -48,7 +48,6 @@ First, extract the reads as above:
     sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_12_TAGCTT_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
     sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_13_GGCTAC_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
 
-
 Next, need to make the additional output directories for the `qluster` step:
 
     sequenceTools makesampledirectories -file names.tab.txt -dout R2/clustering
@@ -67,3 +66,7 @@ Next, `qluster` the reads:
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/12.tab.txt
     cd ../MSAMA_13*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/13.tab.txt
+
+Next, process the clusters:
+
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_nothingAtAll -population -markChimeras -condensedCollapse
