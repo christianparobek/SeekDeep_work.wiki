@@ -24,3 +24,8 @@ Next, `makesampledirectories`:
     sequenceTools makesampledirectories -file names.tab.txt -dout clustering
 
 Next, `qluster` it:
+
+    cd ~/SeekDeep/Jess/2015_08_05_PvMSP1/R2/MSAMA_01*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/8.tab.txt
+    cd ../MSAMA_09*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/9.tab.txt
