@@ -34,7 +34,7 @@ Next, `qluster` the reads:
 
 Next, process the clusters:
 
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -condensedCollapse
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse
 
 
 ####R2 Reads
@@ -69,4 +69,4 @@ Next, `qluster` the reads:
 
 Next, process the clusters:
 
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -condensedCollapse
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse
