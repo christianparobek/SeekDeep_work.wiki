@@ -32,9 +32,14 @@ Then, move the amplicon taget files so they are all in their respective director
     mv *_extractor*/TAA87*.fastq TAA87
     mv *_extractor*/PfPK2*.fastq PfPK2
 
-Next, `makesampledirectories`:
+Next, `makesampledirectories`. We want to analyze each target separately, so we'll have 6 `clustering` folders:
 
-    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+    sequenceTools makesampledirectories -file 2_319.tab.txt -dout clustering_2_319
+    sequenceTools makesampledirectories -file 3_335.tab.txt -dout clustering_3_335
+    sequenceTools makesampledirectories -file 3_429.tab.txt -dout clustering_3_429
+    sequenceTools makesampledirectories -file TAA81.tab.txt -dout clustering_TAA81
+    sequenceTools makesampledirectories -file TAA87.tab.txt -dout clustering_TAA87
+    sequenceTools makesampledirectories -file PfPK2.tab.txt -dout clustering_PfPK2
 
 Next, `qluster` it:
 
