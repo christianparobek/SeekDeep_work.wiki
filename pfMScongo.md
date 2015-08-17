@@ -25,17 +25,12 @@ OK, this is where we depart from standard practice. Since we're clustering multi
 
 Then, move the amplicon taget files so they are all in their respective directory:
 
-    mv *_extraction/2_319.fastq 2_319
-    mv *_extraction/3_335.fastq 3_335
-    mv *_extraction/3_429.fastq 3_429
-    mv *_extraction/TAA81.fastq TAA81
-    mv *_extraction/TAA87.fastq TAA87
-    mv *_extraction/PfPK2.fastq PfPK2
-
-
-
-
-
+    mv *_extractor*/2_319*.fastq 2_319
+    mv *_extractor*/3_335*.fastq 3_335
+    mv *_extractor*/3_429*.fastq 3_429
+    mv *_extractor*/TAA81*.fastq TAA81
+    mv *_extractor*/TAA87*.fastq TAA87
+    mv *_extractor*/PfPK2*.fastq PfPK2
 
 Next, `makesampledirectories`:
 
