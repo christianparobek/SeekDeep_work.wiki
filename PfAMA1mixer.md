@@ -42,7 +42,10 @@ Next, `qluster`:
 Next, move the LDB samples to their own folder, and move the mosquito samples to their own folder:
 
     mkdir clustering_ldb
-    mv -r clustering_all/*LDB clustering_ldb/
+    mv clustering_all/*LDB clustering_ldb/
+    
+    mkdir clustering_mosq
+    mv clustering_all/*D1* clustering_mosq/
 
 `processClusters`:
 
