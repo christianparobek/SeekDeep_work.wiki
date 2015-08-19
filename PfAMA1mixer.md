@@ -1,6 +1,6 @@
 These samples were initially PCR'ed with MIDs, then pooled and prepped using several different IT indices, then those were pooled and prepped using a single Illumina index. We have in hand the FASTQ from Illumina, so we'll have to split this FASTQ twice - once by IT index and once by MID.
 
-Also, these samples were sequenced 2x300. We could merge these the R1 and R2 reads using PEAR, but we'll initially try it just using R1, and then using R2. It's like we have a sequencing control. We can do this because the PCR products are <300 bps.
+Also, these samples were sequenced 2x300. We could merge these the R1 and R2 reads using PEAR, but we'll initially try it just using R1, and then using R2 if needed. It's like we have a sequencing control. We can do this because the PCR products are <300 bps.
 
 The reads provided roughly take the form:
 
@@ -21,9 +21,10 @@ Next, split the output file on barcodes + primers. Because of rando sequencing t
     sequenceTools extractor -fastq NAIonXpress_6.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30 -contamination -compareSeq TTTGGTAAAGGTATAATTATTGAGAATTCAAATACTACTTTTTTAACACCGGTAGCTACGGGAAATCAAGATTTAAAAGATGGAGGTTTTGCTTTTCCTCCAACAGAACCTCTTATGTCACCAATGACATTAAATGTTATGAGAGATTTTTATAAAAATAATGAATATGTAAAAAATTTAGATGAATTGACTTTA
     sequenceTools extractor -fastq NAIonXpress_7.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30 -contamination -compareSeq TTTGGTAAAGGTATAATTATTGAGAATTCAAATACTACTTTTTTAACACCGGTAGCTACGGGAAATCAAGATTTAAAAGATGGAGGTTTTGCTTTTCCTCCAACAGAACCTCTTATGTCACCAATGACATTAAATGTTATGAGAGATTTTTATAAAAATAATGAATATGTAAAAAATTTAGATGAATTGACTTTA
 
-Next, `makesampledirectories`:
+Here's more complexity - we want to initially cluster just the LDB (individuals, not pools) so that we can get a bead on which haplotypes are the most common in the patients. After this, we'll cluster the mosqs but using the popUIDs from the LDB clustering. So, first make `makesampledirectories` for clustering the LDB blood, and then for the mosquitoes:
 
-    sequenceTools makesampledirectories -file ../names.tab.txt -dout clustering
+    sequenceTools makesampledirectories -file ../ldb.tab.txt -dout clustering_ldb
+    sequenceTools makesampledirectories -file ../mosq.tab.txt -dout clustering_mosq
 
 Next, `qluster`:
 
