@@ -24,7 +24,7 @@ Here's more complexity - we want to initially cluster just the LDB (individuals,
 
     sequenceTools makesampledirectories -file names.tab.txt -dout clustering_all
 
-Next, `qluster`:
+Remember, index 7 is Jaymin's from a long time ago - not relevant for our analysis now. So, `qluster` next:
 
     cd ~/SeekDeep/Jess/2015_08_05_PfAMA1/trimmed_MSAMA_07_AGTCAA_L001_R1_001_extractor_2015-08-10_15.24/NAIonXpress_1*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/1.tab.txt
@@ -39,6 +39,6 @@ Next, `qluster`:
     cd ../NAIonXpress_6*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/6.tab.txt
 
-The seventh index is Jaymin's from a long time ago - not relevant for our analysis now. Next, `processClusters`:
+Next, `processClusters`:
 
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse
