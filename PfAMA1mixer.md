@@ -21,10 +21,9 @@ Next, split the output file on barcodes + primers. Because of rando sequencing t
     sequenceTools extractor -fastq NAIonXpress_6.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30 -contamination -compareSeq TTTGGTAAAGGTATAATTATTGAGAATTCAAATACTACTTTTTTAACACCGGTAGCTACGGGAAATCAAGATTTAAAAGATGGAGGTTTTGCTTTTCCTCCAACAGAACCTCTTATGTCACCAATGACATTAAATGTTATGAGAGATTTTTATAAAAATAATGAATATGTAAAAAATTTAGATGAATTGACTTTA
     sequenceTools extractor -fastq NAIonXpress_7.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30 -contamination -compareSeq TTTGGTAAAGGTATAATTATTGAGAATTCAAATACTACTTTTTTAACACCGGTAGCTACGGGAAATCAAGATTTAAAAGATGGAGGTTTTGCTTTTCCTCCAACAGAACCTCTTATGTCACCAATGACATTAAATGTTATGAGAGATTTTTATAAAAATAATGAATATGTAAAAAATTTAGATGAATTGACTTTA
 
-Here's more complexity - we want to initially cluster just the LDB (individuals, not pools) so that we can get a bead on which haplotypes are the most common in the patients. After this, we'll cluster the mosqs but using the popUIDs from the LDB clustering. So, first make `makesampledirectories` for clustering the LDB blood, and then for the mosquitoes:
+Here's more complexity - we want to initially cluster just the LDB (individuals, not pools) so that we can get a bead on which haplotypes are the most common in the patients. After this, we'll cluster the mosqs but using the popUIDs from the LDB clustering. So, first make `makesampledirectories` for clustering, then, after clustering, I'll transfer the ldb and mosq samples to their respective folders:
 
-    sequenceTools makesampledirectories -file ../ldb.tab.txt -dout clustering_ldb
-    sequenceTools makesampledirectories -file ../mosq.tab.txt -dout clustering_mosq
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering_all
 
 Next, `qluster`:
 
