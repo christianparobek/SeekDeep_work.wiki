@@ -11,7 +11,7 @@ And that's just for the forward reads. I got the IT barcodes/indices from the co
 
     sequenceTools trimReads -forwardBases 30 -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_07_AGTCAA_L001_R1_001.fastq
 
-Next, split the output file on barcodes + primers. Because of rando sequencing tags and such things external to the MIDs (all part of the IT adapter setup), we need to use the `-variableStart` flag. Based on when we did this back in April 2015, we had some contamination in some of the MIDs, so use `-compareSeq` to identify those events.
+Next, split the output file on barcodes + primers. Because of rando sequencing tags and such things external to the MIDs (all part of the IT adapter setup), we need to use the `-variableStart` flag. Based on when we did this back in April 2015, we had some contamination in some of the MIDs, so use `-compareSeq` to identify those events. Remember, index 7 is Jaymin's from a long time ago - not relevant for our analysis now.
 
     sequenceTools extractor -fastq NAIonXpress_1.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30 -contamination -compareSeq TTTGGTAAAGGTATAATTATTGAGAATTCAAATACTACTTTTTTAACACCGGTAGCTACGGGAAATCAAGATTTAAAAGATGGAGGTTTTGCTTTTCCTCCAACAGAACCTCTTATGTCACCAATGACATTAAATGTTATGAGAGATTTTTATAAAAATAATGAATATGTAAAAAATTTAGATGAATTGACTTTA
     sequenceTools extractor -fastq NAIonXpress_2.fastq -id ~/SeekDeep/extractor_ids/pfama1.id -multiplex -checkComplement -variableStart 30 -contamination -compareSeq TTTGGTAAAGGTATAATTATTGAGAATTCAAATACTACTTTTTTAACACCGGTAGCTACGGGAAATCAAGATTTAAAAGATGGAGGTTTTGCTTTTCCTCCAACAGAACCTCTTATGTCACCAATGACATTAAATGTTATGAGAGATTTTTATAAAAATAATGAATATGTAAAAAATTTAGATGAATTGACTTTA
@@ -24,7 +24,7 @@ Here's more complexity - we want to initially cluster just the LDB (individuals,
 
     sequenceTools makesampledirectories -file names.tab.txt -dout clustering_all
 
-Remember, index 7 is Jaymin's from a long time ago - not relevant for our analysis now. So, `qluster` next:
+Next, `qluster`:
 
     cd ~/SeekDeep/Jess/2015_08_05_PfAMA1/trimmed_MSAMA_07_AGTCAA_L001_R1_001_extractor_2015-08-10_15.24/NAIonXpress_1*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/1.tab.txt
