@@ -28,18 +28,18 @@ Here's more complexity - we want to initially cluster just the LDB (individuals,
 Next, `qluster`:
 
     cd ~/SeekDeep/Jess/2015_08_05_PfAMA1/trimmed_MSAMA_07_AGTCAA_L001_R1_001_extractor_2015-08-10_15.24/NAIonXpress_1*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/1.tab.txt
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/1.tab.txt
     cd ../NAIonXpress_2*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/2.tab.txt
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/2.tab.txt
     cd ../NAIonXpress_3*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/3.tab.txt
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/3.tab.txt
     cd ../NAIonXpress_4*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/4.tab.txt
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/4.tab.txt
     cd ../NAIonXpress_5*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/5.tab.txt
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/5.tab.txt
     cd ../NAIonXpress_6*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/6.tab.txt
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/6.tab.txt
 
-Next, `processClusters`:
+The seventh index is Jaymin's from a long time ago - not relevant for our analysis now. Next, `processClusters`:
 
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse
