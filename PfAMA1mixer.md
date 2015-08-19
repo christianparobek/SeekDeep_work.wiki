@@ -39,6 +39,11 @@ Next, `qluster`:
     cd ../NAIonXpress_6*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_all/locationByIndex/6.tab.txt
 
-Next, `processClusters`:
+Next, move the LDB samples to their own folder, and move the mosquito samples to their own folder:
+
+    mkdir clustering_ldb
+    mv -r clustering_all/*LDB clustering_ldb/
+
+`processClusters`:
 
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse
