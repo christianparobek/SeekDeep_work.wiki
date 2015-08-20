@@ -55,5 +55,5 @@ Next, move the LDB samples to their own folder, and move the mosquito samples to
 
 Then run `processClusters` on the mosquito samples with and without keeping chimeras. Also, want to use the popUIDs from the prior run, so include the `-previousPop [PreviousPopSeqFile]` flag:
 
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-19_23.04/population/PopUID.fastq
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-19_23.04/population/PopUID.fastq -keepChimeras
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.39/population/PopUID.fastq
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.39/population/PopUID.fastq -keepChimeras
