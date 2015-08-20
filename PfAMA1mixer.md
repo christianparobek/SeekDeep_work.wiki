@@ -53,6 +53,7 @@ Next, move the LDB samples to their own folder, and move the mosquito samples to
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras
 
-Then run `processClusters` on the mosquito samples with and without keeping chimeras. Also, `-condensedCollapse` is on by default now, so I can take that flag out. Also, want to use the popUIDs from the prior run, so include the `-previousPop [PreviousPopSeqFile]` flag:
+Then run `processClusters` on the mosquito samples with and without keeping chimeras. Also, `-condensedCollapse` is on by default now, so I can take that flag out. Also, since I included the flag `-markChimeras` in the `qluster` step, I don't have to include it here. Also, want to use the popUIDs from the prior run, so include the `-previousPop [PreviousPopSeqFile]` flag:
 
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-19_23.04/population/PopUID.fastq
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-19_23.04/population/PopUID.fastq
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-19_23.04/population/PopUID.fastq -keepChimeras
