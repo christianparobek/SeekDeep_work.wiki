@@ -57,3 +57,5 @@ Then run `processClusters` on the mosquito samples with and without keeping chim
 
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.39/population/PopUID.fastq
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop ~/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.39/population/PopUID.fastq -keepChimeras
+
+After talking with Sujata, had a new thought about the chimeras: If a recombinant progeny is in fact made in the mosquito and if that progeny comes to be more frequent than its parents, then it'll make it through the chimera filter just fine. So a recombination event (however unlikely) that goes on to become a majority clone won't be filtered out, even if we have the chimera filter on.
