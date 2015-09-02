@@ -32,41 +32,8 @@ Next, `qluster` the reads:
     cd ../MSAMA_13*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/13.tab.txt
 
-Next, process the clusters:
+Next, process the clusters. We want to use the same popUIDs as were generated when we clustered the LDB from these samples (IT reads), back in [January](https://github.com/christianparobek/SeekDeep_work/wiki/pvMosquitoes). Problem is this isn't on BIB6:
 
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -condensedCollapse
 
-
-####R2 Reads
-
-First, extract the reads as above:
-
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_08_CAGATC_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_09_CTTGTA_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_10_ACTTGA_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_11_GATCAG_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_12_TAGCTT_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
-    sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_13_GGCTAC_L001_R2_001.fastq -id ~/SeekDeep/extractor_ids/pvmsp1.id -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -multiplex
-
-Next, need to make the additional output directories for the `qluster` step:
-
-    sequenceTools makesampledirectories -file names.tab.txt -dout R2/clustering
-
-Next, `qluster` the reads:
-
-    cd ~/SeekDeep/Jess/2015_08_05_PvMSP1/R2/MSAMA_08*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/8.tab.txt
-    cd ../MSAMA_09*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/9.tab.txt
-    cd ../MSAMA_10*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/10.tab.txt
-    cd ../MSAMA_11*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/11.tab.txt
-    cd ../MSAMA_12*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/12.tab.txt
-    cd ../MSAMA_13*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -useCompPerCutOff -noHomopolymerWeighting -additionalOut ../clustering/locationByIndex/13.tab.txt
-
-Next, process the clusters:
-
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-01-28_16.13/population/PopUID.fastq
