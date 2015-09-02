@@ -28,6 +28,6 @@ Now, want to do `processclusters`:
 
 Now, it looks like the problems we observed in SN003 and SN055 were perhaps results of jackpotting in the original PCR. Things look better now...
 
-On September 2, 2015 I'm coming back to recluster, since this clustering file seems not to work with Nick's new viewer. `-markChimeras` isn't necessary because we already called it in `qluster` and `-condensedCollapse` is now default:
+On September 2, 2015 I'm coming back to recluster, since this clustering file seems not to work with Nick's new viewer. `-markChimeras` isn't necessary because we already called it in `qluster` and `-condensedCollapse` is now default. Also, have to grab the parameter files from Nick's directory on BIB6 since that's where they live now:
 
-    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population
+    sequenceTools processClusters -fastq output.fastq -par /nfs/home@bib6/hathawan/parameters_files/strict_noErrors_onlyHruns -population
