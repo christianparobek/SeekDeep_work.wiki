@@ -27,3 +27,7 @@ Now, want to do `processclusters`:
     sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -markChimeras -condensedCollapse
 
 Now, it looks like the problems we observed in SN003 and SN055 were perhaps results of jackpotting in the original PCR. Things look better now...
+
+On September 2, 2015 I'm coming back to recluster, since this clustering file seems not to work with Nick's new viewer. `-markChimeras` isn't necessary because we already called it in `qluster` and `-condensedCollapse` is now default:
+
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population
