@@ -76,6 +76,8 @@ As of late August 2015, Nick has updated his viewer. Now, do this to view:
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.42/ -shortName PFAMA1LDBCHI -projectName PfAMA1_LDB_chimeras > PFAMA1LDBCHI.config
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_mosq/clusters_2015-09-02_18.25/ -shortName PfAMA1MOSQNOCHI -projectName PfAMA1_MOSQ_no_chimeras > PfAMA1MOSQNOCHI.config
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_mosq/clusters_2015-09-02_18.30/ -shortName PfAMA1MOSQCHI -projectName PfAMA1_MOSQ_chimeras > PfAMA1MOSQCHI.config
-
+    
+    # now serve it up
+    sequenceTools popClusteringViewer -configDir /home/parobekc/SeekDeep/Jess/jess_configs/ -na pcv5 -port 9885 -resourceDirName /home/hathawan/hathaway/external/build/SeekDeepDev/serverResources/ &
 
     
