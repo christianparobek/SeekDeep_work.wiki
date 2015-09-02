@@ -46,6 +46,7 @@ Next, move the LDB samples to their own folder, and move the mosquito samples to
     
     mkdir clustering_mosq
     mv clustering_all/*D1* clustering_mosq/
+    mv clustering_all/*GAM clustering_mosq/ # Jess wants the gametocyte samples in here
 
 `processClusters` on the LDB samples with and without keeping chimerasAlso, `-condensedCollapse` is on by default now, so I can take that flag out. Also, since I included the flag `-markChimeras` in the `qluster` step, I don't have to include it here:
 
