@@ -48,7 +48,7 @@ Next, move the LDB samples to their own folder, and move the mosquito samples to
     mv clustering_all/*D1* clustering_mosq/
     mv clustering_all/*GAM clustering_mosq/ # 2015-09-02 Jess wants gametocyte samples here too
 
-`processClusters` on the LDB samples with and without keeping chimerasAlso, `-condensedCollapse` is on by default now, so I can take that flag out. Also, since I included the flag `-markChimeras` in the `qluster` step, I don't have to include it here:
+`processClusters` on the LDB samples with and without keeping chimeras. Also, `-condensedCollapse` is on by default now, so I can take that flag out. Also, since I included the flag `-markChimeras` in the `qluster` step, I don't have to include it here:
 
     cd clustering_ldb
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population
@@ -64,3 +64,18 @@ After talking with Sujata, had a new thought about the chimeras: If a recombinan
 Now that clustering is finished, serve it up:
 
     SeekDeep popClusteringViewer -resourceDirName /home/hathawan/hathaway/SeekDeepPrivate/serverResources/ -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.39/ -name pcv12 -port 9892 -projectName PfAMA1_LDB_no_chimeras
+
+As of late August 2015, Nick has updated his viewer. Now, do this to view:
+
+    # make Jess a config folder for this project
+    mkdir ~/SeekDeep/Jess/jess_configs
+    cd ~/SeekDeep/Jess/jess_configs
+    
+    # then make the config files
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.39/  -shortName PFAMA1LDBNOCHI  -projectName PfAMA1_LDB_no_chimeras > PFAMA1LDBNOCHI.config
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_ldb/clusters_2015-08-20_11.42/ -shortName PFAMA1LDBCHI -projectName PfAMA1_LDB_chimeras > PFAMA1LDBCHI.config
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_mosq/clusters_2015-09-02_18.25/ -shortName PfAMA1MOSQNOCHI -projectName PfAMA1_MOSQ_no_chimeras > PfAMA1MOSQNOCHI.config
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PfAMA1/clustering_mosq/clusters_2015-09-02_18.30/ -shortName PfAMA1MOSQCHI -projectName PfAMA1_MOSQ_chimeras > PfAMA1MOSQCHI.config
+
+
+    
