@@ -34,7 +34,7 @@ Next, `qluster` the reads:
 
 Next, process the clusters. We want to use the same popUIDs as were generated when we clustered the LDB from these samples (IT reads), back in [January](https://github.com/christianparobek/SeekDeep_work/wiki/pvMosquitoes). Problem is this isn't on BIB6, so need to grab from BIB2:
 
-    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-01-28_16.13/population/PopUID.fastq
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-09-02_19.55/population/PopUID.fastq
 
 Now, set up a viewer to get it going:
 
@@ -42,5 +42,5 @@ Now, set up a viewer to get it going:
     cd ~/SeekDeep/Jess/jess_configs
     
     # then make the config files
-    sequenceTools genProjectConfig -mainDir /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-01-28_16.13/ -shortName PVMSP1LDBNOCHI  -projectName PvMSP1_LDB_no_chimeras > PVMSP1LDBNOCHI.config
-    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PvMSP1/R1/clustering/clusters_2015-09-02_19.38/ -shortName PVMSP1MOSQNOCHI  -projectName PvMSP1_MOSQ_no_chimeras > PVMSP1MOSQNOCHI.config
+    sequenceTools genProjectConfig -mainDir /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-09-02_19.55/ -shortName PVMSP1LDBNOCHI  -projectName PvMSP1_LDB_no_chimeras > PVMSP1LDBNOCHI.config
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PvMSP1/R1/clustering/clusters_2015-09-02_19.59/ -shortName PVMSP1MOSQNOCHI  -projectName PvMSP1_MOSQ_no_chimeras > PVMSP1MOSQNOCHI.config
