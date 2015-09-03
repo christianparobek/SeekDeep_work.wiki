@@ -44,3 +44,7 @@ Now, set up a viewer to get it going:
     # then make the config files
     sequenceTools genProjectConfig -mainDir /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-09-02_19.55/ -shortName PVMSP1LDBNOCHI  -projectName PvMSP1_LDB_no_chimeras > PVMSP1LDBNOCHI.config
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PvMSP1/R1/clustering/clusters_2015-09-02_19.59/ -shortName PVMSP1MOSQNOCHI  -projectName PvMSP1_MOSQ_no_chimeras > PVMSP1MOSQNOCHI.config
+
+Then need to serve up this config folder if it's not already:
+
+    sequenceTools popClusteringViewer -configDir /home/parobekc/SeekDeep/Jess/jess_configs/ -na pcv5 -port 9885 -resourceDirName /home/hathawan/hathaway/external/build/SeekDeepDev/serverResources/ &
