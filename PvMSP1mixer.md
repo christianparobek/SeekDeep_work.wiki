@@ -47,4 +47,4 @@ Now, set up a viewer to get it going:
 
 Then need to serve up this config folder if it's not already:
 
-    sequenceTools popClusteringViewer -configDir /home/parobekc/SeekDeep/Jess/jess_configs/ -na pcv5 -port 9885 -resourceDirName /home/hathawan/hathaway/external/build/SeekDeepDev/serverResources/ &
+    sequenceTools popClusteringViewer -configDir /home/parobekc/SeekDeep/Jess/jess_configs/ -name pcv5 -port 9885 -resourceDirName /home/hathawan/hathaway/external/build/SeekDeepDev/serverResources/ &
