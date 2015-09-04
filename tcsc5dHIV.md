@@ -22,3 +22,19 @@ Now, `qluster` it:
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut ../clustering/locationByIndex/5.tab.txt
     cd ../IonXpress_006*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut ../clustering/locationByIndex/6.tab.txt
+
+Now, `processClusters`:
+
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
+
+Now, launch the viewer:
+
+    # make Natalie a config folder for this project
+    mkdir ~/SeekDeep/Natalie/natalie_configs
+    cd ~/SeekDeep/Natalie/Natalie_configs
+    
+    # then make the config file
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-04_09.54/ -shortName tcsc5d-HIVChagas -projectName tcsc5d-HIVChagas > tcsc5d-HIVChagas.config
+    
+    # now serve it up
+    sequenceTools popClusteringViewer -configDir /home/parobekc/SeekDeep/Natalie/natalie_configs/ -name pcv6 -port 9886 -resourceDirName /home/hathawan/hathaway/external/build/SeekDeepDev/serverResources/ &
