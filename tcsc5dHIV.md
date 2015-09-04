@@ -53,3 +53,7 @@ Looks like we're messy through homopolymers and in the last 30 bases or so. So, 
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/5.tab.txt
     cd ../IonXpress_006*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/6.tab.txt
+
+Now, `processClusters` and make a config file:
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-04_13.09/ -shortName tcsc5d-HIVChagas-2 -projectName tcsc5d-HIVChagas-2 > tcsc5d-HIVChagas-2.config
