@@ -2,7 +2,7 @@ Natalie and Sujata amplified _tcsc5d_ from blood samples. Sequenced on IT using 
 
 First, we want to extract the reads. Need to lower the quality window average phred score to 20:
 
-    SeekDeep extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_09_02_HIV-Chagas/IonXpress_001TCIT.fastq -id ~/SeekDeep/extractor_ids/tcsc5d.id -multiplex -checkComplement -minLen 300 -maxLen 400 -qualWindow 50,5,20
+    SeekDeep extractor -id ~/SeekDeep/extractor_ids/tcsc5d.id -multiplex -checkComplement -minLen 300 -maxLen 400 -qualWindow 50,5,20 -fastq /data/bailey/julianoCollaboration/sequence_reads/microbiome_seq_backups/2015_09_02_HIV-Chagas/IonXpress_001TCIT.fastq
 
 Next, `makesampledirectories`:
 
@@ -38,3 +38,18 @@ Now, launch the viewer:
     
     # now serve it up
     sequenceTools popClusteringViewer -configDir /home/parobekc/SeekDeep/Natalie/natalie_configs/ -name pcv6 -port 9886 -resourceDirName /home/hathawan/hathaway/external/build/SeekDeepDev/serverResources/ &
+
+Looks like we're messy through homopolymers and in the last 30 bases or so. So, trim the extracted sequences and try another parameter file that might allow for clustering through homopolymers. First try clustering the homopolymers better and see if that fixes things. If not, then trim and cluster:
+
+    cd IonXpress_001*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/1.tab.txt
+    cd IonXpress_002*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/2.tab.txt
+    cd IonXpress_003*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/3.tab.txt
+    cd IonXpress_004*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/4.tab.txt
+    cd IonXpress_005*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/5.tab.txt
+    cd IonXpress_006*
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -additionalOut ../clustering/locationByIndex/6.tab.txt
