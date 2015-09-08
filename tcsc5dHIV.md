@@ -1,3 +1,5 @@
+#####03 September 2015
+
 Natalie and Sujata amplified _tcsc5d_ from blood samples. Sequenced on IT using 400bp chemistry. Set up new project folder on BIB6 at `~/SeekDeep/Natalie/2015_09_12_HIV-Chagas`.
 
 First, we want to extract the reads. Need to lower the quality window average phred score to 20:
@@ -58,3 +60,17 @@ Now, `processClusters` and make a config file:
 
     sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-04_13.09/ -shortName tcsc5d-HIVChagas-2 -projectName tcsc5d-HIVChagas-2 > tcsc5d-HIVChagas-2.config
+
+#####03 September 2015
+There's lots of homopolymer mess in these reads. Talked to Nick and he suggested making a few changes:
+
+*Try `-lower upper` during `qluster`
+*Try `-gapRight 5,1` during `qluster`
+*Try trimming the read ends
+
+So, go ahead and `qluster again`:
+
+    for index in {1..6}
+    do
+    echo $index
+    done
