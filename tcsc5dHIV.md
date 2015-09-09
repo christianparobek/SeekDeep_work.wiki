@@ -77,6 +77,6 @@ So, go ahead and `qluster again`:
     for index in {1..6}
     do
     cd IonXpress_00$index*
-    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut ../clustering/locationByIndex/$index.tab.txt
+    sequenceTools batch -run qluster -ending fastq -lower upper -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut ../clustering/locationByIndex/$index.tab.txt
     cd ..
     done
