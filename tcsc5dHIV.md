@@ -74,4 +74,5 @@ So, go ahead and `qluster again`:
     do
     cd IonXpress_00$index*
     sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut ../clustering/locationByIndex/$index.tab.txt
+    cd ..
     done
