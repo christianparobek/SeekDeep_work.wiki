@@ -87,3 +87,23 @@ So, go ahead and `qluster again`:
     
     ## now make the config file
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-09_08.39/ -shortName tcsc5d-HIVChagas-upperlower -projectName tcsc5d-HIVChagas-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-upperlower.config
+
+This is better, but still messy at the end and still an extra di-T vs mono-T throwing everything off near the beginning for PopUID.01 and PopUID.02. So, go ahead and `qluster again` but add `-gapRight 5,1`:
+
+    ## Make the sample directories
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+
+    ## qluster
+    for index in {1..6}
+    do
+    cd IonXpress_00$index*
+    sequenceTools batch -run qluster -ending fastq -lower upper -gapRight 5,1 -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut ../clustering/locationByIndex/$index.tab.txt
+    cd ..
+    done
+    
+    ## now processClusters
+    cd clustering
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
+    
+    ## now make the config file
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-09_08.39/ -shortName tcsc5d-HIVChagas-upperlower -projectName tcsc5d-HIVChagas-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-upperlower.config
