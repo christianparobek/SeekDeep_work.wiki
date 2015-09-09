@@ -70,6 +70,10 @@ There's lots of homopolymer mess in these reads. Talked to Nick and he suggested
 
 So, go ahead and `qluster again`:
 
+    ## Make the sample directories
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+
+    ## qluster
     for index in {1..6}
     do
     cd IonXpress_00$index*
