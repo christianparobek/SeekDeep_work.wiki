@@ -86,4 +86,4 @@ So, go ahead and `qluster again`:
     sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
     
     ## now make the config file
-    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-04_13.09/ -shortName tcsc5d-HIVChagas-2 -projectName tcsc5d-HIVChagas-2 > tcsc5d-HIVChagas-2.config
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-09_08.39/ -shortName tcsc5d-HIVChagas-upperlower -projectName tcsc5d-HIVChagas-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-upperlower.config
