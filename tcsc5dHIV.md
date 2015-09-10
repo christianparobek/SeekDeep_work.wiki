@@ -124,4 +124,21 @@ The `-lower upper -gapRight` parameter didn't seem to make any improvements over
     mv trimmed_* trimmed/
     
     cd ..
-     done
+    done
+
+Now `qluster` the trimmed reads:
+
+    ## Make the sample directories
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+
+    ## qluster
+    for index in {1..6}
+    do
+    cd IonXpress_00$index*/trimmed
+    sequenceTools batch -run qluster -ending fastq -lower upper -gapRight 5,1 -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut ../clustering/locationByIndex/$index.tab.txt
+    cd ../..
+    done
+    
+    ## now processClusters
+    cd clustering
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
