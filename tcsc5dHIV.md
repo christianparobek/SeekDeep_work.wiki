@@ -145,3 +145,41 @@ Now `qluster` the trimmed reads:
 
     ## now make the config file
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-10_13.42/ -shortName tcsc5d-HIVChagas-trimmed30-upperlower -projectName tcsc5d-HIVChagas-trimmed30-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-trimmed30-upperlower.config
+
+This seems to be worse, as the low frequency homopolymers are popping back out. Not sure if this will work, but try trimming 40 back, as there's some mess in there at the end still.
+
+    # move into each index directory
+    for index in {1..6}
+    do
+    cd IonXpress_00$index*
+    
+    # trim ends of all fastqs in this dir
+    for file in `ls | grep fastq`
+    do
+    sequenceTools trimReads -endBases 40 -fastq $file
+    done
+    mkdir trimmed
+    mv trimmed_* trimmed/
+    
+    cd ..
+    done
+
+Now `qluster` the trimmed reads:
+
+    ## Make the sample directories
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+
+    ## qluster
+    for index in {1..6}
+    do
+    cd IonXpress_00$index*/trimmed
+    sequenceTools batch -run qluster -ending fastq -lower upper -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut /data/home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/locationByIndex/$index.tab.txt
+    cd ../..
+    done
+    
+    ## now processClusters
+    cd clustering
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
+
+    ## now make the config file
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-10_13.42/ -shortName tcsc5d-HIVChagas-trimmed30-upperlower -projectName tcsc5d-HIVChagas-trimmed30-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-trimmed30-upperlower.config
