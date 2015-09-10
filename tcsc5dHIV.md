@@ -107,3 +107,21 @@ This is better, but still messy at the end and still an extra di-T vs mono-T thr
     
     ## now make the config file
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-09_08.39/ -shortName tcsc5d-HIVChagas-upperlower -projectName tcsc5d-HIVChagas-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-upperlower.config
+
+The `-lower upper -gapRight` parameter didn't seem to make any improvements over `-lower upper`, so just stick with `-lower upper`. I now want to trim the last 30 bases off each read.
+
+    # move into each index directory
+    for index in {1..6}
+    do
+    cd IonXpress_00$index*
+    
+    # trim ends of all fastqs in this dir
+    for file in `ls | grep fastq`
+    do
+    sequenceTools trimReads -endBases 30 -fastq $file
+    done
+    mkdir trimmed
+    mv trimmed_* trimmed/
+    
+    cd ..
+     done
