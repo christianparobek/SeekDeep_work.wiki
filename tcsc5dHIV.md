@@ -182,4 +182,7 @@ Now `qluster` the trimmed reads:
     sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
 
     ## now make the config file
-    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-10_13.42/ -shortName tcsc5d-HIVChagas-trimmed30-upperlower -projectName tcsc5d-HIVChagas-trimmed30-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-trimmed30-upperlower.config
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters*/ -shortName tcsc5d-HIVChagas-trimmed40-upperlower -projectName tcsc5d-HIVChagas-trimmed40-upperlower > ../../natalie_configs/tcsc5d-HIVChagas-trimmed40-upperlower.config
+
+
+Trimming 40 off the end helped a lot. But still having trouble with a very low quality base (phred score of 4 ish) appearing in the most frequent haplotype and throwing things out of frame. It's not in a homopolymer run. Nick just added a bit to his program to trim out such bases, so I'm rerunning to see what we get.
