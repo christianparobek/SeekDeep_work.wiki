@@ -173,7 +173,7 @@ Now `qluster` the trimmed reads:
     for index in {1..6}
     do
     cd IonXpress_00$index*/trimmed
-    sequenceTools batch -run qluster -ending fastq -lower upper -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -qualTrim 4 -additionalOut /data/home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/locationByIndex/$index.tab.txt
+    sequenceTools batch -run qluster -ending fastq -lower upper -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -additionalOut /data/home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/locationByIndex/$index.tab.txt
     cd ../..
     done
     
@@ -186,3 +186,23 @@ Now `qluster` the trimmed reads:
 
 
 Trimming 40 off the end helped a lot. But still having trouble with a very low quality base (phred score of 4 ish) appearing in the most frequent haplotype and throwing things out of frame. It's not in a homopolymer run. Nick just added a bit to his program to trim out such bases, so I'm rerunning to see what we get.
+
+Now `qluster` the trimmed reads:
+
+    ## Make the sample directories
+    sequenceTools makesampledirectories -file names.tab.txt -dout clustering
+
+    ## qluster
+    for index in {1..6}
+    do
+    cd IonXpress_00$index*/trimmed
+    sequenceTools batch -run qluster -ending fastq -lower upper -alninfodir alnMaster -fastq THIS -markchimeras -par /home/hathawan/parameters_files/gradualCollapse_lowKmer2_startNoKmer -ionTorrent -qualTrim 4 -additionalOut /data/home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/locationByIndex/$index.tab.txt
+    cd ../..
+    done
+    
+    ## now processClusters
+    cd clustering
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
+
+    ## now make the config file
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters*/ -shortName tcsc5d-HIVChagas-trimmed40-upperlower-badfix -projectName tcsc5d-HIVChagas-trimmed40-upperlower-badfix > ../../natalie_configs/tcsc5d-HIVChagas-trimmed40-upperlower-badfix.config
