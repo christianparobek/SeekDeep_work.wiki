@@ -202,7 +202,7 @@ Now `qluster` the trimmed reads:
     
     ## now processClusters
     cd clustering
-    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -condensedCollapse
+    sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -alnInfoDir alnCache -qualTrim 3
 
     ## now make the config file
     sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters*/ -shortName tcsc5d-HIVChagas-trimmed40-upperlower-badfix -projectName tcsc5d-HIVChagas-trimmed40-upperlower-badfix > ../../natalie_configs/tcsc5d-HIVChagas-trimmed40-upperlower-badfix.config
