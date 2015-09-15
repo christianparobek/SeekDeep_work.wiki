@@ -205,4 +205,4 @@ Now `qluster` the trimmed reads:
     sequenceTools processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -population -alnInfoDir alnCache -qualTrim 4
 
     ## now make the config file
-    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters*/ -shortName tcsc5d-HIVChagas-trimmed40-upperlower-badfix -projectName tcsc5d-HIVChagas-trimmed40-upperlower-badfix > ../../natalie_configs/tcsc5d-HIVChagas-trimmed40-upperlower-badfix.config
+    sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Natalie/2015_09_12_HIV-Chagas/clustering/clusters_2015-09-15_10.16/ -shortName tcsc5d-HIVChagas-trimmed40 -projectName tcsc5d-HIVChagas > ../../natalie_configs/tcsc5d-HIVChagas.config
