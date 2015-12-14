@@ -53,7 +53,7 @@ sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_
 UPDATE: Remake the config files on 14 December 2015
 
 sequenceTools genProjectConfig -mainDir /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/LDB_only/clusters_2015-12-14_14.54/ -shortName PVMSP1LDBNOCHI_v2  -projectName PvMSP1_LDB_no_chimeras_v2 > PVMSP1LDBNOCHI_v2.config
-sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PvMSP1/R1/clustering/clusters_2015-12-14_15.07/ -shortName PVMSP1MOSQNOCHI_v2  -projectName PvMSP1_MOSQ_no_chimeras_v2 > PVMSP1MOSQNOCHI_v2.config
+sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/Jess/2015_08_05_PvMSP1/R1/clustering/clustering_with_IT_mosq/clusters_2015-12-14_16.14/ -shortName PVMSP1MOSQNOCHI_v2  -projectName PvMSP1_MOSQ_no_chimeras_v2 > PVMSP1MOSQNOCHI_v2.config
 ```
 
 Then need to serve up this config folder if it's not already:
