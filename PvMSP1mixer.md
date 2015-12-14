@@ -36,6 +36,10 @@ Next, process the clusters. We want to use the same popUIDs as were generated wh
 
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-09-02_19.55/population/PopUID.fastq
 
+UPDATE: The initial reclustering run had Mosq samples in it and some extra SN055 original reps with poor concordance, so I'm getting rid of those and reclustered on only clean LDB samples (see [this page](https://github.com/christianparobek/SeekDeep_work/wiki/pvMosquitoes)). So, I need to re-`processClusters`.
+
+    sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/LDB_only/clusters_2015-12-14_14.54/population/PopUID.fastq
+
 Now, set up a viewer to get it going:
 
     # navigate to Jess' config folder where I'll host projects from
