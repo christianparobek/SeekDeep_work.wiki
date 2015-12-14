@@ -36,7 +36,7 @@ Next, process the clusters. We want to use the same popUIDs as were generated wh
 
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/clusters_2015-09-02_19.55/population/PopUID.fastq
 
-UPDATE: (14 December 2015) The initial reclustering run had Mosq samples in it and some extra SN055 original reps with poor concordance, so I'm getting rid of those and reclustered on only clean LDB samples (see [this page](https://github.com/christianparobek/SeekDeep_work/wiki/pvMosquitoes)). So, I need to re-`processClusters`.
+UPDATE: (14 December 2015) The initial reclustering run had Mosq samples in it and some extra SN055 original reps with poor concordance, so I'm getting rid of those and reclustered on only clean LDB samples (see [this page](https://github.com/christianparobek/SeekDeep_work/wiki/pvMosquitoes)). So, I need to re-`processClusters`. But remember to put in the MOSQ samples that you took out of the January run. So now I'm making a subdir in the August folder `clustering/clustering_with_IT_mosq` that I'm going to put all the MOSQ from the IT run (January) and the Illumina run (August) and cluster them all together. Remember to take the `SN003` MOSQ Run1s out!
 
     sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -previousPop /nfs/home@bib2/parobekc/SeekDeep_work/jess_projects/2015_01_27_PvMosquitoes/clustering_both_runs/LDB_only/clusters_2015-12-14_14.54/population/PopUID.fastq
 
