@@ -9,3 +9,4 @@ This is where I'll keep a record of all clustering projects I do using Nick H's 
 * [PvMSP1 Mixed Mosquitoes](https://github.com/christianparobek/qluster/wiki/PvMSP1mixer) - **Jess and Sujata** have amp'd _pvmsp1_ from various mosquito stages.
 * [PfAMA1 Mixed Mosquitoes](https://github.com/christianparobek/qluster/wiki/PfAMA1mixer) - **Jess and Sujata** have amp'd _pfama1_ from various mosquito stages.
 * [TcSC5D HIV Chagas](https://github.com/christianparobek/qluster/wiki/tcsc5dHIV) - **Natalie and Sujata** amplified _tcsc5d_ from _T. cruzi_ positive clinical samples.
+* [ForCody](https://github.com/christianparobek/qluster/wiki/forcody) - 
