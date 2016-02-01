@@ -18,19 +18,10 @@ sequenceTools makesampledirectories -file names.tab.txt -dout clustering
 Do the clustering:
 ```
 cd extractions
-for i in 01 02
+for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16
 do
 cd IonXpress_0$i* 
 sequenceTools batch -run qluster -ending fastq -fastq THIS -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -alninfodir alnMaster -dout THIS_qlusterOUT -runcutoff 0.2% -additionalOut ~/SeekDeep/ChristianP/2016_02_01_DeenPvmsp1MOI/clustering/locationByIndex/$i*
 cd ..
 done
 ```
-
- 03 04 05 06 07 08 09 10 11 12 13 14 15 16
-
-
-
--markchimeras  -parfreqs 5 -qualthreswindow 2 -startwithoutsingles  -v -adjustHomopolyerRuns -qualTrim 2 -additionalOut ../clustering/locationByIndex/Index_1.tab.txt
-
-## NICKS EXAMPLE
-SeekDeep batch -run qluster -ending fastq  -fastq THIS -par ../454_it_lkmer2_largeHpr -ionTorrent -alnInfoDir alnCache -dout THIS_qlusterOut -runCutOff 0.2% -markChimeras -additionalOut ../finalClustering/locationByIndex/2.tab.txt
