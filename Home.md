@@ -10,4 +10,4 @@ This is where I'll keep a record of all clustering projects I do using Nick H's 
 * [PfAMA1 Mixed Mosquitoes](https://github.com/christianparobek/qluster/wiki/PfAMA1mixer) - **Jess and Sujata** have amp'd _pfama1_ from various mosquito stages.
 * [TcSC5D HIV Chagas](https://github.com/christianparobek/qluster/wiki/tcsc5dHIV) - **Natalie and Sujata** amplified _tcsc5d_ from _T. cruzi_ positive clinical samples.
 * [ForCody](https://github.com/christianparobek/qluster/wiki/forcody) - 
-* [Cambodia Pv MOI](https://github.com/christianparobek/qluster/wiki/pvCamMOI) - Reclustering Deen's pvmsp1 sequencing to count MOI for each of our Pv samples from Cambodia.
+* [Cambodia Pv MOI](https://github.com/christianparobek/qluster/wiki/pvCamMOI) - Reclustering Deen's _pvmsp1_ sequencing to count MOI for each of our Pv samples from Cambodia.
