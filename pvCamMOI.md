@@ -30,3 +30,13 @@ Would be nice to include a groupingsFile with FWS data in it:
 ```
 SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -alnInfoDir alnCache -dout finalResults --groupingsFile ../groupingsFile.tab.txt 
 ```
+
+For now, make the viewer files:
+```
+sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/ChristianP/2016_02_01_DeenPvmsp1MOI/clustering/finalResults/  -shortName DeenPvmsp1MOI  -projectName DeenPvmsp1MOI > DeenPvmsp1MOI.config
+```
+
+Then serve it up:
+```
+sequenceTools popClusteringViewer -configDir /home/parobekc/SeekDeep/Jess/jess_configs/ -name pcv5 -port 9885 -resourceDirName /home/hathawan/hathaway/external/build/SeekDeepDev/serverResources/ &
+```
