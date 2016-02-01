@@ -28,7 +28,7 @@ done
 
 Would be nice to include a groupingsFile with FWS data in it:
 ```
-SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -alnInfoDir alnCache -dout finalResults --groupingsFile ../groupingsFile.tab.txt 
+SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_files/strict_noErrors_onlyHruns -alnInfoDir alnCache -dout finalResults -population --groupingsFile ../groupingsFile.tab.txt 
 ```
 
 For now, make the viewer files:
