@@ -33,7 +33,7 @@ SeekDeep processClusters -fastq output.fastq -par /home/hathawan/parameters_file
 
 For now, make the viewer files:
 ```
-sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/ChristianP/2016_02_01_DeenPvmsp1MOI/clustering/finalResults/  -shortName DeenPvmsp1MOI  -projectName DeenPvmsp1MOI > DeenPvmsp1MOI.config
+sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/ChristianP/2016_02_01_DeenPvmsp1MOI/clustering/clusters_2016-02-01_14.10/  -shortName DeenPvmsp1MOI  -projectName DeenPvmsp1MOI > DeenPvmsp1MOI.config
 ```
 
 Then serve it up:
