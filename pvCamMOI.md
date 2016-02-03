@@ -21,7 +21,7 @@ cd extractions
 for i in 05 06 07 08 09 10 11 12 13 14 15 16
 do
 cd IonXpress_0$i* 
-sequenceTools batch -run qluster -ending fastq -fastq THIS -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -alninfodir alnMaster -dout THIS_qlusterOUT -runcutoff 0.2% -additionalOut ~/SeekDeep/ChristianP/2016_02_01_DeenPvmsp1MOI/clustering/locationByIndex/$i*
+sequenceTools batch -run qluster -ending fastq -fastq THIS -par ~/SeekDeep/param_files/454_it_lkmer2 -ionTorrent -alninfodir alnMaster -dout THIS_qlusterOUT -markChimeras -runcutoff 0.2% -additionalOut ~/SeekDeep/ChristianP/2016_02_01_DeenPvmsp1MOI/clustering/locationByIndex/$i*
 cd ..
 done
 ```
