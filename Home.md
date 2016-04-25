@@ -11,3 +11,4 @@ This is where I'll keep a record of all clustering projects I do using Nick H's 
 * [TcSC5D HIV Chagas](https://github.com/christianparobek/qluster/wiki/tcsc5dHIV) - **Natalie and Sujata** amplified _tcsc5d_ from _T. cruzi_ positive clinical samples.
 * [ForCody](https://github.com/christianparobek/qluster/wiki/forcody) - 
 * [Cambodia Pv MOI](https://github.com/christianparobek/qluster/wiki/pvCamMOI) - Reclustering Deen's _pvmsp1_ sequencing to count MOI for each of our Pv samples from Cambodia.
+* [Sujata Troubleshooting](https://github.com/christianparobek/qluster/wiki/msp_ama) - PvMSP1 and PfAMA1 clustering, April 2016.
